@@ -1,0 +1,149 @@
+/* 기본 설정 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+body {
+    background-color: white;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* 화면 4등분 레이아웃 */
+.screen-wrapper {
+    display: grid;
+    grid-template-rows: repeat(4, 1fr);
+    width: 100vw;
+    height: 100vh;
+}
+
+/* 상단 1/4 구역 내 중앙 배치 */
+.top-section {
+    display: flex;
+    justify-content: center;
+    align-items: center; /* 적응형 대응을 위해 중앙 정렬 */
+    padding: 10px;
+}
+
+/* 적응형 16:10 컨테이너 */
+.chromebook-container {
+    width: 100%;
+    max-width: 600px; /* 너무 커지는 것 방지 */
+    aspect-ratio: 16 / 10;
+    border: 0.8vw solid #333; /* 테두리도 화면비례 */
+    background-color: #fff;
+    position: relative;
+    padding: 2%;
+}
+
+/* 정보 박스 레이아웃 (2546.jpg 스케치 반영) */
+.info-wrapper {
+    position: absolute;
+    top: 5%; left: 3%;
+    width: 55%; height: 60%;
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+}
+
+.info-box {
+    flex: 1;
+    border: 0.5vw solid #333;
+    display: flex;
+    overflow: hidden;
+}
+
+.period-n {
+    width: 25%;
+    background: #f0f0f0;
+    border-right: 0.5vw solid #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.5vw; /* 적응형 폰트 */
+    font-weight: bold;
+    color: #ff0000;
+}
+
+.subject-info {
+    width: 75%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 5%;
+}
+
+.sub-name { font-size: 3.2vw; font-weight: bold; color: #d4af37; }
+.teacher-name { font-size: 2.5vw; color: #0000ff; }
+
+/* 원형 타이머 (적응형 크기) */
+.timer-circle {
+    position: absolute;
+    top: 5%; right: 3%;
+    width: 25vw;
+    height: 25vw;
+    max-width: 120px;
+    max-height: 120px;
+    border: 1vw solid #333;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.5vw;
+    font-weight: bold;
+    color: #ff69b4;
+}
+
+/* 디데이 박스 */
+.dday-box {
+    position: absolute;
+    bottom: 5%; left: 3%;
+    width: 30vw;
+    height: 12vw;
+    max-height: 50px;
+    border: 0.5vw solid #333;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: white;
+}
+
+.date-label { font-size: 2vw; color: #32cd32; font-weight: bold; }
+.dday-display { font-size: 2.8vw; font-weight: bold; }
+
+/* 메모장 */
+.memo-box {
+    position: absolute;
+    bottom: 5%; right: 3%;
+    width: 35%; height: 45%;
+    border: 0.5vw solid #333;
+    display: flex;
+    flex-direction: column;
+}
+
+.memo-header { font-size: 2.2vw; font-weight: bold; border-bottom: 0.3vw solid #333; background: #eee; text-align: center; }
+#memo-content { flex: 1; border: none; resize: none; padding: 5%; font-size: 2.5vw; outline: none; }
+
+.empty-section { background-color: white; }
+
+/* 모달 스타일 */
+.modal {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); z-index: 100; justify-content: center; align-items: center;
+}
+.modal-content { background: white; border: 0.8vw solid #333; padding: 20px; width: 80%; max-width: 300px; text-align: center; }
+.modal-content input { width: 100%; margin: 10px 0; padding: 10px; border: 2px solid #333; }
+.modal-btns button { padding: 10px 20px; margin: 5px; border: 2px solid #333; background: white; font-weight: bold; }
+
+/* 큰 화면 대응 (태블릿 이상) */
+@media (min-width: 768px) {
+    .period-n { font-size: 20px; }
+    .sub-name { font-size: 18px; }
+    .teacher-name { font-size: 14px; }
+    .timer-circle { font-size: 18px; }
+}
